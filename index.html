@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Predictor | Smart Navigation</title>
+
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
+    <link rel="preconnect" href="https://photon.komoot.io" crossorigin>
+    <link rel="preconnect" href="https://valhalla1.openstreetmap.de" crossorigin>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-mark">T</div>
+        <div>
+            <h1>Traffic Predictor</h1>
+            <p>Explore routes and plan your journey</p>
+        </div>
+    </div>
+    <div class="topbar-tag">SMART ROUTE PLANNER</div>
+</header>
+
+<main class="container">
+
+    <aside class="sidebar">
+
+        <div class="panel-heading">
+            <span class="eyebrow">DIRECTIONS</span>
+            <h2>Find your route</h2>
+            <p>Choose a starting point and destination.</p>
+        </div>
+
+        <div class="location-fields">
+
+            <label for="start">Starting location</label>
+
+            <div class="search-box">
+                <span class="field-icon start-icon">●</span>
+                <input type="text" id="start"
+                placeholder="Search starting point..."
+                autocomplete="off">
+
+                <div id="startSuggestions"
+                class="suggestions"></div>
+            </div>
+
+            <div class="route-connector"><span></span></div>
+
+            <label for="destination">Destination</label>
+
+            <div class="search-box">
+                <span class="field-icon destination-icon">◆</span>
+                <input type="text" id="destination"
+                placeholder="Search destination..."
+                autocomplete="off">
+
+                <div id="destinationSuggestions"
+                class="suggestions"></div>
+            </div>
+
+        </div>
+
+        <button id="currentLocationBtn"
+        class="location-button" type="button">
+            <span>◎</span> Use my current location
+        </button>
+
+        <h3 class="section-title">Travel mode</h3>
+
+        <div class="transport-selection">
+
+            <label class="transport-option">
+                <input type="radio" name="transport"
+                value="pedestrian">
+                <span class="transport-emoji">🚶</span>
+                <b>Walk</b>
+            </label>
+
+            <label class="transport-option">
+                <input type="radio" name="transport"
+                value="motorcycle">
+                <span class="transport-emoji">🏍️</span>
+                <b>Bike</b>
+            </label>
+
+            <label class="transport-option">
+                <input type="radio" name="transport"
+                value="auto" checked>
+                <span class="transport-emoji">🚗</span>
+                <b>Car</b>
+            </label>
+
+            <label class="transport-option">
+                <input type="radio" name="transport"
+                value="bus">
+                <span class="transport-emoji">🚌</span>
+                <b>Bus</b>
+            </label>
+
+        </div>
+
+        <button id="searchBtn"
+        class="search-route-button" type="button">
+            Search routes <span>→</span>
+        </button>
+
+        <div id="transportResults"></div>
+
+        <div id="routeResults"></div>
+
+        <section id="nearbyPlaces" class="nearby-panel">
+            <h3>Nearby locations</h3>
+            <p>Use your current location to discover places nearby.</p>
+        </section>
+
+        <section class="traffic-legend">
+
+            <h3>Route colour guide</h3>
+
+            <div>
+                <span class="legend-dot high"></span>
+                High estimated traffic
+            </div>
+
+            <div>
+                <span class="legend-dot medium"></span>
+                Medium estimated traffic
+            </div>
+
+            <div>
+                <span class="legend-dot low"></span>
+                Low estimated traffic
+            </div>
+
+            <p>
+                Route colours are estimates,
+                not verified live traffic.
+            </p>
+
+        </section>
+
+    </aside>
+
+    <section class="map-area" aria-label="Interactive map">
+
+        <div class="map-caption">
+            <span class="map-live-dot"></span>
+            Interactive map
+        </div>
+
+        <div id="map"></div>
+
+    </section>
+
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script src="script.js" defer></script>
+
+</body>
+</html>
